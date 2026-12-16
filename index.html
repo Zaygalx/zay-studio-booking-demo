@@ -277,11 +277,11 @@ footer a{color:var(--yellow);font-weight:700}
 <section id="demo" style="padding-top:14px">
   <div class="wrap">
     <h2 class="big">One example system. Booking and follow up.</h2>
-    <p class="intro">This is only one kind of system Zay Studio can build. Northside Studio is a sample business with sample prices in US dollars. Send an enquiry and watch the reply, booking and follow up flow work.</p>
+    <p class="intro">This is only one kind of system Zay Studio can build. Northside Studio is a made up business used only to show the flow. Trying this example costs nothing. Zay Studio build pricing sits separately below. Send an enquiry and watch the reply, booking and follow up flow work.</p>
     <div class="flow">
       <div class="panel">
         <h3>Customer enquiry<span class="sampletag">SAMPLE DATA</span></h3>
-        <p class="sub">Northside Studio. Sample appointment business. Sample prices in US dollars.</p>
+        <p class="sub">Northside Studio is a made up example business. No appointment fee here.</p>
         <form id="enquiry" novalidate>
           <div class="field" id="f-name">
             <label for="name">Your name</label>
@@ -297,10 +297,10 @@ footer a{color:var(--yellow);font-weight:700}
             <label for="service">What do you need?</label>
             <select id="service" name="service">
               <option value="">Choose one</option>
-              <option value="Intro consultation" data-price="$60">Intro consultation, $60</option>
-              <option value="Project session" data-price="$120">Project session, $120</option>
-              <option value="Planning session" data-price="from $150">Planning session, from $150</option>
-              <option value="Follow up session" data-price="$75">Follow up session, $75</option>
+              <option value="First appointment">First appointment</option>
+              <option value="Project appointment">Project appointment</option>
+              <option value="Planning appointment">Planning appointment</option>
+              <option value="Follow up appointment">Follow up appointment</option>
             </select>
             <p class="error">Choose the job so the booking is clear.</p>
           </div>
@@ -347,7 +347,7 @@ footer a{color:var(--yellow);font-weight:700}
     <div class="cards" id="cards"></div>
     <ol class="steps" id="steps" aria-label="Follow up sequence">
       <li><b>Enquiry caught</b><span>The reply goes out at once, even mid job.</span></li>
-      <li><b>Appointment booked</b><span>Time and price confirmed in writing.</span></li>
+      <li><b>Appointment booked</b><span>Time confirmed in writing.</span></li>
       <li><b>Reminder sent</b><span>Fewer missed appointments and late arrivals.</span></li>
       <li><b>Review asked</b><span>Happy customers get asked while the work is fresh.</span></li>
     </ol>
@@ -493,8 +493,8 @@ footer a{color:var(--yellow);font-weight:700}
 (function(){
   "use strict";
   var leads=[
-    {id:1,name:"Alex Morgan",phone:"555 010 0312",service:"Follow up session",price:"$75",slot:"Quote sent, no reply yet",note:"Asked about a project two days ago.",status:"waiting",sample:true},
-    {id:2,name:"Jordan Lee",phone:"555 010 0518",service:"Intro consultation",price:"$60",slot:"Quote sent, no reply yet",note:"Wants a first session this month.",status:"waiting",sample:true}
+    {id:1,name:"Alex Morgan",phone:"555 010 0312",service:"Follow up appointment",slot:"Quote sent, no reply yet",note:"Asked about a project two days ago.",status:"waiting",sample:true},
+    {id:2,name:"Jordan Lee",phone:"555 010 0518",service:"First appointment",slot:"Quote sent, no reply yet",note:"Wants a first session this month.",status:"waiting",sample:true}
   ];
   var nextId=3;
   var thread=document.getElementById("thread");
@@ -527,7 +527,6 @@ footer a{color:var(--yellow);font-weight:700}
         '<div class="who">'+esc(l.name)+'</div>'+
         '<div class="meta">'+esc(l.phone)+(l.sample?" Sample lead":"")+'</div>'+
         '<div>'+esc(l.service)+'</div>'+
-        '<div class="price">'+esc(l.price)+'</div>'+
         '<div class="meta">'+esc(l.slot)+'</div>'+
         '<p class="note">'+esc(l.note||"No note added.")+'</p>'+action(l);
       cards.appendChild(d);
@@ -545,7 +544,7 @@ footer a{color:var(--yellow);font-weight:700}
     if(!lead)return;
     var act=btn.dataset.act;
     if(act==="followup"){
-      bubble("Northside Studio to "+lead.name,"Hello "+firstName(lead.name)+", following up on your "+lead.service.toLowerCase()+" enquiry at "+lead.price+". Appointments are still open this week. Reply with a day that suits and we will hold it for you.",true);
+      bubble("Northside Studio to "+lead.name,"Hello "+firstName(lead.name)+", following up on your "+lead.service.toLowerCase()+" enquiry. Appointments are still open this week. Reply with a day that suits and we will hold it for you.",true);
       lead.status="booked";lead.slot="Follow up sent, appointment to confirm";light(2);
     }
     if(act==="remind"){
@@ -571,7 +570,6 @@ footer a{color:var(--yellow);font-weight:700}
     var phone=document.getElementById("phone").value.trim();
     var serviceEl=document.getElementById("service");
     var service=serviceEl.value;
-    var price=serviceEl.selectedOptions[0]?serviceEl.selectedOptions[0].dataset.price:"";
     var slot=document.getElementById("slot").value;
     var message=document.getElementById("message").value.trim();
     var ok=true;
@@ -583,9 +581,9 @@ footer a{color:var(--yellow);font-weight:700}
     var btn=document.getElementById("sendBtn");
     btn.disabled=true;btn.textContent="Sending enquiry";
     setTimeout(function(){
-      leads.unshift({id:nextId++,name:name,phone:phone,service:service,price:price,slot:slot,note:message,status:"booked",sample:false});
+      leads.unshift({id:nextId++,name:name,phone:phone,service:service,slot:slot,note:message,status:"booked",sample:false});
       bubble(name+" to Northside Studio","Hello, I need a "+service.toLowerCase()+". "+slot+" suits me."+(message?" "+message:""),false);
-      bubble("Northside Studio to "+name,"Thanks "+firstName(name)+", your "+service.toLowerCase()+" is booked for "+slot.toLowerCase()+" at "+price+". We will send a reminder before the appointment. Reply here if anything changes.",true);
+      bubble("Northside Studio to "+name,"Thanks "+firstName(name)+", your "+service.toLowerCase()+" is booked for "+slot.toLowerCase()+". We will send a reminder before the appointment. Reply here if anything changes.",true);
       light(2);render();
       btn.disabled=false;btn.textContent="Send another enquiry";
       document.getElementById("owner").scrollIntoView({behavior:"smooth",block:"start"});
