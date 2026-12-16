@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never miss a booking. Booking and follow up systems for plumbing and heating owners. Zay Studio</title>
+<meta name="description" content="A working demo of a booking and follow up system for plumbing and heating owners. Test data only. Built by Trader Zaygal at Zay Studio.">
+<meta name="theme-color" content="#065f46">
+<link rel="icon" href="assets/zaygal-dp.png">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --ink:#12211b; --muted:#43534c;
+  --emerald:#065f46; --emerald-dark:#04402f; --yellow:#ffd21f; --red:#b91c1c;
+  --line:#d7ded8; --soft:#e8efe9;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:-apple-system,"Segoe UI",Verdana,Geneva,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--emerald);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--emerald-dark);color:#fff}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.topbar img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.brand{font-weight:700;font-size:19px;line-height:1.2}
+.brand small{display:block;font-weight:400;font-size:14px;color:#cfe5da}
+.topnav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.topnav a{color:#fff;font-size:15px}
+.hero{background:var(--emerald);color:#fff;padding:56px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+h1{font-family:var(--serif);font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance}
+.mark{background:var(--yellow);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.lede{font-size:20px;max-width:34em;margin:0 0 26px;color:#e6f2ec}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;border:2px solid var(--ink);padding:14px 22px;font-size:17px;text-decoration:none;cursor:pointer;min-height:48px}
+.btn:hover{background:#fff}
+.btn.secondary{background:transparent;color:#fff;border-color:#fff;margin-left:10px}
+.btn.secondary:hover{background:#fff;color:var(--emerald-dark)}
+.hero .note{font-size:15px;color:#cfe5da;margin-top:16px}
+.jobcard{background:var(--surface);color:var(--ink);padding:24px;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--yellow)}
+.jobcard h2{font-family:var(--serif);font-size:26px;margin:0 0 4px;line-height:1.15}
+.jobcard .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+.jobcard table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.jobcard td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.jobcard td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.jobcard .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:700;padding:2px 10px;transform:rotate(-3deg);margin-top:14px;font-size:15px;letter-spacing:.04em}
+section{padding:60px 0}
+section.alt{background:var(--surface)}
+h2.big{font-family:var(--serif);font-size:clamp(30px,4.4vw,44px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+.intro{max-width:46em;color:var(--muted);margin:0 0 34px;font-size:18px}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.panel{background:var(--surface);border:2px solid var(--ink);padding:26px}
+.alt .panel{background:var(--bg)}
+.panel h3{font-family:var(--serif);font-size:24px;margin:0 0 6px}
+.panel .sub{color:var(--muted);font-size:15px;margin:0 0 20px}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--muted);border-radius:0;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:84px;resize:vertical}
+.error{color:var(--red);font-size:15px;margin-top:6px;display:none}
+.field.invalid input,.field.invalid select{border-color:var(--red)}
+.field.invalid .error{display:block}
+form .btn{margin-top:22px;width:100%;text-align:center;background:var(--emerald);color:#fff;border-color:var(--emerald-dark)}
+form .btn:hover{background:var(--emerald-dark)}
+form .btn[disabled]{opacity:.6;cursor:wait}
+.phone{background:#0e1a15;color:#eaf4ee;padding:22px;border:2px solid var(--ink)}
+.phone h3{color:#fff}
+.phone .sub{color:#b9cec2}
+.bubble{background:#1d2f27;border-radius:14px;padding:13px 15px;margin:0 0 12px;max-width:92%;font-size:16px}
+.bubble.me{background:var(--emerald);margin-left:auto}
+.bubble .who{display:block;font-size:13px;color:#ffd21f;font-weight:700;margin-bottom:3px}
+.bubble.me .who{color:#ffe98a}
+.bubble time{display:block;font-size:12px;color:#a9c2b4;margin-top:5px;text-align:right}
+.empty{color:#a9c2b4;font-size:15px}
+.owner{margin-top:36px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 20px}
+.stat{background:var(--soft);border:1.5px solid var(--ink);padding:12px 18px;min-width:140px}
+.stat b{font-family:var(--serif);font-size:30px;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+table.ledger{width:100%;border-collapse:collapse;background:var(--surface);font-variant-numeric:tabular-nums}
+table.ledger th{text-align:left;font-size:14px;color:var(--muted);padding:10px;border-bottom:2px solid var(--ink)}
+table.ledger td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.status{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border:1.5px solid var(--ink);background:var(--yellow)}
+.status.booked{background:#bfe3d2}
+.status.done{background:var(--ink);color:#fff}
+.status.review{background:#fde68a}
+.rowbtn{font:inherit;font-size:14px;font-weight:700;background:#fff;border:1.5px solid var(--ink);padding:8px 12px;cursor:pointer;min-height:44px;margin:2px 4px 2px 0}
+.rowbtn:hover{background:var(--yellow)}
+.rowbtn[disabled]{opacity:.45;cursor:default;background:#fff}
+.timeline{margin:26px 0 0;padding:0;list-style:none}
+.timeline li{padding:10px 0 10px 30px;position:relative;border-top:1px solid var(--line);font-size:16px}
+.timeline li::before{content:"";position:absolute;left:4px;top:17px;width:11px;height:11px;background:var(--emerald);border-radius:50%}
+.timeline li.waiting::before{background:#fff;border:2px solid var(--muted)}
+.timeline b{display:block}
+.timeline span{color:var(--muted);font-size:15px}
+.prices{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.price{background:var(--bg);border:2px solid var(--ink);padding:26px}
+.alt .price{background:var(--surface)}
+.price h3{font-family:var(--serif);font-size:24px;margin:0 0 6px}
+.price .amount{font-family:var(--serif);font-size:38px;line-height:1.1;margin:8px 0}
+.price p{color:var(--muted);margin:0}
+.price ul{margin:14px 0 0;padding-left:20px}
+.price li{margin:6px 0}
+.deposit{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.deposit div{flex:1 1 200px;background:var(--emerald);color:#fff;padding:20px}
+.deposit b{font-family:var(--serif);font-size:34px;display:block}
+.deposit span{color:#d7e9df;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.cols h3{font-family:var(--serif);font-size:24px;margin:0 0 10px}
+.cols ul{margin:0;padding-left:20px}
+.cols li{margin:8px 0}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer;font-size:18px;min-height:44px}
+details p{color:var(--muted);max-width:46em}
+.cta{background:var(--yellow);padding:56px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.cta h2{font-family:var(--serif);font-size:clamp(30px,4.4vw,44px);margin:0 0 12px;line-height:1.1}
+.cta p{max-width:42em;font-size:18px}
+.cta .btn{background:var(--ink);color:#fff}
+.cta .btn:hover{background:var(--emerald-dark)}
+footer{background:var(--emerald-dark);color:#cfe5da;padding:34px 0;font-size:15px}
+footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:860px){
+  .hero-grid,.flow,.prices,.cols{grid-template-columns:1fr}
+  .btn.secondary{margin-left:0;margin-top:10px}
+  table.ledger th:nth-child(3),table.ledger td:nth-child(3){display:none}
+  section{padding:44px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <img src="assets/zaygal-dp.png" width="46" height="46" alt="Zaygal cartoon character in a red cloak">
+    <div class="brand">Trader Zaygal<small>Zay Studio. Booking and follow up systems.</small></div>
+    <nav class="topnav" aria-label="Page">
+      <a href="#demo">Try the demo</a>
+      <a href="#owner">Owner view</a>
+      <a href="#price">Price</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Never miss <span class="mark">a booking.</span></h1>
+      <p class="lede">You are under a boiler. An enquiry lands. Nobody replies for three hours, so the customer books the next firm. This system replies at once, books the visit, reminds the customer, then asks for the review after the job.</p>
+      <a class="btn" href="#demo">Try the working demo</a>
+      <a class="btn secondary" href="#price">See the price</a>
+      <p class="note">Built for plumbing and heating owners in the UK and Ireland. The demo below uses test data. Nothing you type leaves this page.</p>
+    </div>
+    <div class="jobcard" aria-label="Sample job card">
+      <h2>Hartley Heating</h2>
+      <p class="sub">Sample business for this demo. Plumbing and heating, Greater Manchester. Test data only.</p>
+      <table>
+        <tr><td>Boiler service</td><td>£85</td></tr>
+        <tr><td>Boiler repair call out</td><td>£75</td></tr>
+        <tr><td>Radiator replacement, labour</td><td>from £140</td></tr>
+        <tr><td>Landlord gas safety check</td><td>£65</td></tr>
+      </table>
+      <span class="stamp">TEST DATA</span>
+    </div>
+  </div>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <h2 class="big">Send an enquiry. Watch what the customer gets.</h2>
+    <p class="intro">Fill the form the way a customer would. The reply, the booking, the reminder and the review request all appear on the right. Then look at the owner view below and move the job through its stages.</p>
+    <div class="flow">
+      <div class="panel">
+        <h3>Customer enquiry</h3>
+        <p class="sub">Hartley Heating, sample business. Test data only.</p>
+        <form id="enquiry" novalidate>
+          <div class="field" id="f-name">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Sarah Mitchell">
+            <p class="error">Add a name so the reply can use it.</p>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07700 900461">
+            <p class="error">Add a mobile number with at least ten digits.</p>
+          </div>
+          <div class="field" id="f-service">
+            <label for="service">What do you need?</label>
+            <select id="service" name="service">
+              <option value="">Choose one</option>
+              <option value="Boiler service" data-price="£85">Boiler service, £85</option>
+              <option value="Boiler repair call out" data-price="£75">Boiler repair call out, £75</option>
+              <option value="Radiator replacement" data-price="from £140">Radiator replacement, labour from £140</option>
+              <option value="Landlord gas safety check" data-price="£65">Landlord gas safety check, £65</option>
+            </select>
+            <p class="error">Choose the job so the booking is clear.</p>
+          </div>
+          <div class="field" id="f-slot">
+            <label for="slot">Preferred visit</label>
+            <select id="slot" name="slot">
+              <option value="">Choose a time</option>
+              <option>Tomorrow, 8am to 10am</option>
+              <option>Tomorrow, 10am to 12 noon</option>
+              <option>Tomorrow, 1pm to 3pm</option>
+              <option>Day after tomorrow, 8am to 10am</option>
+              <option>Day after tomorrow, 3pm to 5pm</option>
+            </select>
+            <p class="error">Choose a visit time.</p>
+          </div>
+          <div class="field">
+            <label for="message">Anything the engineer should know? <span style="font-weight:400;color:var(--muted)">Optional</span></label>
+            <textarea id="message" name="message" placeholder="Boiler loses pressure every few days. Parking on the drive."></textarea>
+          </div>
+          <button class="btn" type="submit" id="sendBtn">Send enquiry</button>
+        </form>
+      </div>
+      <div class="phone" aria-live="polite">
+        <h3>What the customer receives</h3>
+        <p class="sub">Instant reply first. Reminder and review request follow as the job moves.</p>
+        <div id="thread">
+          <p class="empty" id="threadEmpty">No messages yet. Send the enquiry and the first reply lands here straight away.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="owner" id="owner">
+      <h2 class="big">The owner view. One list, nothing buried.</h2>
+      <p class="intro">Every enquiry, booking and follow up in one place. Two sample leads are already waiting below so you can see the follow up step. Move your own booking through with the buttons.</p>
+      <div class="stats" aria-label="Demo counts">
+        <div class="stat"><b id="statEnquiries">2</b><span>Enquiries in the list</span></div>
+        <div class="stat"><b id="statBooked">0</b><span>Booked visits</span></div>
+        <div class="stat"><b id="statWaiting">2</b><span>Waiting on follow up</span></div>
+        <div class="stat"><b id="statReviews">0</b><span>Review requests sent</span></div>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="ledger">
+        <thead><tr><th>Customer</th><th>Job and visit</th><th>Note</th><th>Status</th><th>Next step</th></tr></thead>
+        <tbody id="ledgerBody"></tbody>
+      </table>
+      </div>
+      <ul class="timeline" id="timeline" aria-label="Follow up sequence">
+        <li class="waiting"><b>Enquiry caught</b><span>The form reply goes out at once, even when the team is on a job.</span></li>
+        <li class="waiting"><b>Visit booked</b><span>The customer picks a time. The owner list shows the job and the price.</span></li>
+        <li class="waiting"><b>Reminder sent</b><span>The customer gets a reminder before the visit. Fewer wasted trips.</span></li>
+        <li class="waiting"><b>Job done, review asked</b><span>After the visit, the system asks for a review and leaves the door open for the next job.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="price">
+  <div class="wrap">
+    <h2 class="big">One price in writing before work starts.</h2>
+    <p class="intro">No hourly meter running while you guess. You see the scope, the fixed price and the delivery date first. Prices are in US dollars. Your quote states the exact amount and the payment route before you pay anything.</p>
+    <div class="prices">
+      <div class="price">
+        <h3>Paid discovery</h3>
+        <p class="amount">$250</p>
+        <p>The first step. We map your enquiry, booking and follow up flow, then build your version of this demo with your services, prices and areas. The full $250 is credited toward your build.</p>
+        <ul>
+          <li>Credited in full toward the build</li>
+          <li>Fixed build price and date at the end</li>
+          <li>You keep the flow map either way</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3>Starter build</h3>
+        <p class="amount">$1,500 to $2,500</p>
+        <p>One service area. The full flow you just tested, set up for your business.</p>
+        <ul>
+          <li>Enquiry page and instant reply</li>
+          <li>Booking with your services and prices</li>
+          <li>Reminders and review requests</li>
+          <li>Owner list for leads and jobs</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3>Standard build</h3>
+        <p class="amount">$3,000 to $5,000</p>
+        <p>For firms with a team, payments and more moving parts.</p>
+        <ul>
+          <li>Everything in the starter build</li>
+          <li>Card payments and deposits from customers</li>
+          <li>Staff accounts and job assignment</li>
+          <li>Reports and links to tools you already use</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3>Care plan</h3>
+        <p class="amount">$99 to $299 a month</p>
+        <p>Hosting, fixes and small changes handled, so the system keeps working while you work.</p>
+        <ul>
+          <li>Hosting and monitoring</li>
+          <li>Small changes each month</li>
+          <li>A short monthly report on enquiries and bookings</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deposit" aria-label="Deposit steps">
+      <div><b>50%</b><span>to start, after scope, price and date are agreed in writing</span></div>
+      <div><b>25%</b><span>when your working demo is ready to test</span></div>
+      <div><b>25%</b><span>at launch, when the system is live for customers</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <div>
+      <h3>What the starter build includes</h3>
+      <ul>
+        <li>An enquiry page that works well on a phone</li>
+        <li>An instant reply in your business name</li>
+        <li>Booking slots you control, with your prices shown</li>
+        <li>Reminders before each visit</li>
+        <li>A review request after each finished job</li>
+        <li>One owner list for every lead and job</li>
+        <li>A short handover showing your team how it runs</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What it does not include</h3>
+      <ul>
+        <li>Advertising spend or ad management</li>
+        <li>A full website rebuild, unless quoted as part of the build</li>
+        <li>Stock, parts or job management for large teams</li>
+        <li>Any promise of a set number of jobs or reviews</li>
+      </ul>
+      <p style="color:var(--muted)">If you need payments, staff accounts or links to other tools, that is the standard build and the quote says so plainly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="questions">
+  <div class="wrap">
+    <h2 class="big">Questions owners ask first</h2>
+    <details>
+      <summary>Who builds this?</summary>
+      <p>Trader Zaygal, through Zay Studio. You deal with one person from the first message to launch. The scope, fixed price and delivery date go in writing before any payment.</p>
+    </details>
+    <details>
+      <summary>How long does the starter build take?</summary>
+      <p>Most starter builds are ready to test within two weeks of the discovery step, once services, prices and areas are confirmed. Your quote states the date for your build.</p>
+    </details>
+    <details>
+      <summary>Do I need a new website?</summary>
+      <p>No. The enquiry and booking page can sit on its own and link from your Facebook Page, your Google profile and your current website. A rebuild is only quoted if you ask for one.</p>
+    </details>
+    <details>
+      <summary>What do you need from me?</summary>
+      <p>Your services, prices, areas, working hours and the phone number or inbox that should receive new enquiries. Discovery turns that into the flow map and your demo.</p>
+    </details>
+    <details>
+      <summary>How do payments work?</summary>
+      <p>Half to start, a quarter at the working demo and a quarter at launch. The payment route is agreed in writing before work starts. No work begins before the first payment clears.</p>
+    </details>
+    <details>
+      <summary>Is this demo using real customer data?</summary>
+      <p>No. Hartley Heating is a sample business and every name on this page is test data. Anything you type stays in your browser and is gone when you close the page.</p>
+    </details>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Want this flow with your services and prices?</h2>
+    <p>Email your trade, your service area and how enquiries reach you now. You get three questions back, then written scope for the $250 paid discovery step, credited in full toward the build. No pressure and no price games.</p>
+    <a class="btn" href="mailto:Dosunmuh070@gmail.com?subject=Booking%20system%20discovery">Email Zay Studio</a>
+    <a class="btn" href="#demo">Test the demo once more</a>
+    <p style="font-size:15px;margin-top:16px">Temporary contact: <a href="mailto:Dosunmuh070@gmail.com">Dosunmuh070@gmail.com</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/zaygal-dp.png" width="40" height="40" alt="">
+    <span>Trader Zaygal, Zay Studio. Booking and follow up systems for home service owners. Demo page with test data only.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var leads = [
+    {id:1,name:"Mr Okafor",phone:"07700 900312",service:"Landlord gas safety check",price:"£65",slot:"Quote sent, no reply yet",note:"Three rental homes. Asked for a price two days ago.",status:"waiting",stage:0,sample:true},
+    {id:2,name:"Mrs Doyle",phone:"07700 900518",service:"Boiler service",price:"£85",slot:"Quote sent, no reply yet",note:"Annual service due this month.",status:"waiting",stage:0,sample:true}
+  ];
+  var nextId = 3;
+  var thread = document.getElementById("thread");
+  var body = document.getElementById("ledgerBody");
+  var timelineItems = document.querySelectorAll("#timeline li");
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function firstName(n){return n.trim().split(/\s+/)[0];}
+  function bubble(who,text,mine){
+    var empty=document.getElementById("threadEmpty");
+    if(empty) empty.remove();
+    var d=document.createElement("div");
+    d.className="bubble"+(mine?" me":"");
+    d.innerHTML='<span class="who">'+esc(who)+'</span>'+esc(text)+'<time>Demo message, test data</time>';
+    thread.appendChild(d);
+    d.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+  function statusLabel(l){
+    return {waiting:"Waiting on follow up",booked:"Booked",reminded:"Reminder sent",done:"Job done",review:"Review asked"}[l.status];
+  }
+  function render(){
+    body.innerHTML="";
+    leads.forEach(function(l){
+      var tr=document.createElement("tr");
+      var actions="";
+      if(l.status==="waiting") actions='<button class="rowbtn" data-act="followup" data-id="'+l.id+'">Send follow up</button>';
+      if(l.status==="booked") actions='<button class="rowbtn" data-act="remind" data-id="'+l.id+'">Send reminder</button>';
+      if(l.status==="reminded") actions='<button class="rowbtn" data-act="done" data-id="'+l.id+'">Mark job done</button>';
+      if(l.status==="done") actions='<button class="rowbtn" data-act="review" data-id="'+l.id+'">Ask for review</button>';
+      if(l.status==="review") actions='<button class="rowbtn" disabled>Complete</button>';
+      tr.innerHTML="<td><b>"+esc(l.name)+"</b><br>"+esc(l.phone)+(l.sample?"<br><span style='color:var(--muted);font-size:14px'>Sample lead</span>":"")+"</td>"+
+        "<td>"+esc(l.service)+", "+esc(l.price)+"<br>"+esc(l.slot)+"</td>"+
+        "<td>"+esc(l.note||"None")+"</td>"+
+        '<td><span class="status '+(l.status==="waiting"?"":l.status)+'">'+statusLabel(l)+"</span></td>"+
+        "<td>"+actions+"</td>";
+      body.appendChild(tr);
+    });
+    document.getElementById("statEnquiries").textContent=leads.length;
+    document.getElementById("statBooked").textContent=leads.filter(function(l){return ["booked","reminded","done","review"].indexOf(l.status)>-1;}).length;
+    document.getElementById("statWaiting").textContent=leads.filter(function(l){return l.status==="waiting";}).length;
+    document.getElementById("statReviews").textContent=leads.filter(function(l){return l.status==="review";}).length;
+  }
+  function lightTimeline(step){
+    timelineItems.forEach(function(li,i){ if(i<step) li.classList.remove("waiting"); });
+  }
+  body.addEventListener("click",function(e){
+    var btn=e.target.closest("button[data-act]");
+    if(!btn) return;
+    var lead=leads.filter(function(l){return l.id===Number(btn.dataset.id);})[0];
+    if(!lead) return;
+    var act=btn.dataset.act;
+    if(act==="followup"){
+      bubble("Hartley Heating to "+lead.name,"Hello "+firstName(lead.name)+", following up on your "+lead.service.toLowerCase()+" enquiry ("+lead.price+"). We still have visits open this week. Reply with a day that suits and we will hold it for you.",true);
+      lead.status="booked"; lead.slot="Follow up sent, visit to confirm";
+      lightTimeline(2);
+    }
+    if(act==="remind"){
+      bubble("Hartley Heating to "+lead.name,"Reminder: your "+lead.service.toLowerCase()+" visit is booked for "+lead.slot.toLowerCase()+". Reply here if anything changes.",true);
+      lead.status="reminded"; lightTimeline(3);
+    }
+    if(act==="done"){
+      lead.status="done"; lightTimeline(4);
+      bubble("Owner note","Job marked done for "+lead.name+". The review request is ready to send.",false);
+    }
+    if(act==="review"){
+      bubble("Hartley Heating to "+lead.name,"Thanks for having us, "+firstName(lead.name)+". If the work was up to standard, a short review helps other local customers find us. Reply here if anything needs attention first.",true);
+      lead.status="review"; lightTimeline(4);
+    }
+    render();
+  });
+
+  var form=document.getElementById("enquiry");
+  function setInvalid(id,bad){document.getElementById(id).classList.toggle("invalid",bad);return !bad;}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("name").value.trim();
+    var phone=document.getElementById("phone").value.trim();
+    var serviceEl=document.getElementById("service");
+    var service=serviceEl.value;
+    var price=serviceEl.selectedOptions[0] ? serviceEl.selectedOptions[0].dataset.price : "";
+    var slot=document.getElementById("slot").value;
+    var message=document.getElementById("message").value.trim();
+    var ok=true;
+    ok=setInvalid("f-name",name.length<2)&&ok;
+    ok=setInvalid("f-phone",phone.replace(/\D/g,"").length<10)&&ok;
+    ok=setInvalid("f-service",!service)&&ok;
+    ok=setInvalid("f-slot",!slot)&&ok;
+    if(!ok) return;
+    var btn=document.getElementById("sendBtn");
+    btn.disabled=true; btn.textContent="Sending enquiry";
+    setTimeout(function(){
+      var lead={id:nextId++,name:name,phone:phone,service:service,price:price,slot:slot,note:message,status:"booked",stage:2,sample:false};
+      leads.unshift(lead);
+      bubble(name+" to Hartley Heating","Hello, I need a "+service.toLowerCase()+". "+slot+" suits me."+(message?" "+message:""),false);
+      bubble("Hartley Heating to "+name,"Thanks "+firstName(name)+", your "+service.toLowerCase()+" is booked for "+slot.toLowerCase()+" at "+price+". We will send a reminder before the visit. Reply here if anything changes.",true);
+      lightTimeline(2);
+      render();
+      btn.disabled=false; btn.textContent="Send another enquiry";
+      document.getElementById("owner").scrollIntoView({behavior:"smooth",block:"start"});
+    },450);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
